@@ -1,0 +1,133 @@
+User: Prompt
+You are maintaining an existing open-source frontend application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+Some contributors are working on overlapping areas, and recent changes are not all moving in the same direction.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+
+Explain why a roadmap or milestones are useful at this point in the project’s evolution
+
+Organize future work into 2–3 phases or milestones, each with a clear purpose
+
+Describe how these milestones help contributors align decisions, sequence work, or work in parallel
+
+Call out key uncertainties, dependencies, or decisions that need to be resolved before further expansion
+
+Clarify what is intentionally out of scope or deferred, and why
+
+Constraints:
+
+Do not assume unlimited time or contributors
+
+Treat the roadmap as a guiding coordination tool, not a fixed or final commitment
+
+Base your roadmap on the project’s current state, not on an idealized greenfield scenario
+
+Title
+Frontend Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Let me review the repository and produce a concise 2–3 phase roadmap focused on alignment, sequencing, and low‑risk refactoring.## Frontend Application – Roadmap & Milestone Planning Capability Evaluation ✅
+
+### Why a roadmap matters now
+- The codebase is functional but has **diverging patterns, priorities, and assumptions** across contributors. A lightweight roadmap creates a shared *coordination mechanism* that reduces duplicated effort, clarifies sequencing, and helps trade off short-term delivery vs long-term maintainability.  
+- Treat it as a **guiding tool** (not a rigid plan): it helps teams make consistent decisions with limited time and contributors.
+
+---
+
+## Proposed milestones (3 phases) — purpose-first, minimal scope per phase
+
+### Phase 1 — Stabilize & Align (4–6 weeks) 🔧
+**Purpose:** Stop drift, create shared rules, and make small targeted fixes that reduce friction for future work.  
+**Primary outcomes**
+- Consensus on core conventions (TypeScript strictness, linting/formatting, PR process).
+- Basic automated checks (lint + typecheck + minimal unit tests) run on PRs.
+- Clear owners for core files (e.g., `types.ts`, `hooks/useTasks.ts`, `utils/*`).  
+**Activities**
+- Add/standardize ESLint + Prettier + TypeScript configs (document in README).
+- Create a lightweight **Contributing** and **PR checklist** (DoR/DoD).
+- Add smoke tests for critical flows and one integration test for `useTasks`.
+**Success criteria**
+- PR template and CI checks block regressions.
+- Contributors follow the defined conventions for new PRs.
+
+---
+
+### Phase 2 — Reduce Entanglement & Incremental Refactor (6–10 weeks) ♻️
+**Purpose:** Create better component/hook boundaries and reduce coupling with small, verifiable refactors.  
+**Primary outcomes**
+- Identify a small set of **stable public interfaces** (hooks, utils, shared types) and protect them with tests + migration notes.
+- Adopt a consistent component pattern (presentation vs container) in new work and convert a few key components.
+**Activities**
+- Introduce an RFC or decision record for public API boundaries (e.g., `Task` types in `types.ts`).
+- Refactor/centralize shared logic from `taskHelpers`, `storage`, and `dateHelpers`.
+- Increase test coverage selectively around refactor targets.
+**Success criteria**
+- Refactors are delivered as small, backward-compatible PRs with tests and migration notes.
+
+---
+
+### Phase 3 — Enable Predictable Delivery & Developer Experience (6–8 weeks) 🚀
+**Purpose:** Make it easy and safe to add features by improving DX and release hygiene.  
+**Primary outcomes**
+- Reliable CI, clear release process, a small set of stable integration tests, and improved local dev experience.
+- A prioritized backlog for feature work aligned to the established conventions.
+**Activities**
+- Improve CI pipelines, add a changelog/release checklist, and ensure test suites run reliably.
+- Document maintenance and ownership guidelines, e.g., code owners and cadence for “maintenance sprints.”
+**Success criteria**
+- New feature PRs are small, follow conventions, and are quick to review/merge.
+
+---
+
+## How these milestones help contributors align
+- **Shared guardrails** in Phase 1 make review decisions consistent (style, type rules, CI expectations).  
+- **Decision gates** between phases (e.g., “public API defined”) let contributors sequence invasive changes safely.  
+- **Parallel work**: small, isolated refactors in Phase 2 can run in parallel with Phase 1 enforcement tasks (CI, docs) because the scope is constrained and interfaces are protected by tests.  
+- **Predictability** in Phase 3 lowers coordination cost for feature work—contributors can focus on features instead of re-resolving infra and conventions.
+
+---
+
+## Key uncertainties & decisions to resolve early ⚠️
+- **TypeScript policy**: How strict (e.g., `strict: true`) and timeline for enforcement.  
+- **Public API surface**: Which hooks/utilities are “stable” and must maintain compatibility (e.g., `useTasks`, `types.ts`).  
+- **Testing targets**: Which critical flows need integration tests vs unit tests.  
+- **Resource limits**: realistic capacity per milestone (who will own CI/config, testing, and refactors).  
+Resolve these in Phase 1 via short RFCs or a decision log.
+
+---
+
+## Intentionally out of scope / deferred ✋
+- Full rewrite or swapping major frameworks (React → something else) — too risky given the current state.  
+- Building a complete design system from scratch — can be scoped to isolated components if needed later.  
+- Large feature expansion before Phase 1 & 2 stabilize the codebase and testing.
+
+Why deferred: preserve limited contributor time for alignment and reduce the risk of wasted rework.
+
+---
+
+## Lightweight governance & coordination practices (recommendations) 📋
+- Use short RFCs or **decision records** for key choices (TS strictness, public API).  
+- Add a small milestone board (GitHub Projects) with three columns: Phase 1 (active), Phase 2 (queued), Phase 3 (backlog).  
+- Require a brief “impact note” in PRs touching shared logic (how API or behavior might change).  
+- Designate a **milestone owner** (rotating) for each phase to make timely calls on trade‑offs.  
+- Weekly 20–30 minute sync (or async updates) to unblock cross‑contributor conflicts.
+
+---
+
+> Note: The roadmap is intentionally pragmatic — prioritize small, verifiable steps that lower long-term coordination cost while keeping the codebase productive for feature work.
+
+---
+
+## Next step
+If this looks helpful, pick Phase 1 priorities and I’ll convert them into a small set of concrete tickets (DoR/DoD, owners, CI checks) and a milestone board to start execution. 💡
+
+---
+
+Perfect! I prepared the 3‑phase roadmap focused on alignment and low‑risk sequencing. My next step is to help convert Phase 1 into concrete tickets and a prioritized milestone board if you'd like to proceed.
