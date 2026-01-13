@@ -1,0 +1,218 @@
+[
+  {
+    "number": 42,
+    "title": "Fix button hover color inconsistency",
+    "body": "Some buttons use #0056b3 on hover, others use different colors. Should be consistent.",
+    "labels": ["bug", "ui"],
+    "state": "open",
+    "created_at": "2024-01-15T10:30:00Z",
+    "author": "alice-dev"
+  },
+  {
+    "number": 43,
+    "title": "Add due date functionality",
+    "body": "Users have been requesting the ability to set due dates for tasks. This would require updating the Task type and adding date picker UI.",
+    "labels": ["feature", "enhancement"],
+    "state": "open",
+    "created_at": "2024-01-16T14:20:00Z",
+    "author": "bob-contributor"
+  },
+  {
+    "number": 44,
+    "title": "TaskItem and TaskCard components duplicate functionality",
+    "body": "We have both TaskItem.tsx and TaskCard.tsx doing similar things. Should consolidate into one component.",
+    "labels": ["refactor", "technical-debt"],
+    "state": "open",
+    "created_at": "2024-01-17T09:15:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 45,
+    "title": "Add unit tests",
+    "body": "We need test coverage for core functionality. Should set up Jest or Vitest.",
+    "labels": ["testing", "infrastructure"],
+    "state": "open",
+    "created_at": "2024-01-18T11:00:00Z",
+    "author": "diana-qa"
+  },
+  {
+    "number": 46,
+    "title": "Mobile responsive improvements",
+    "body": "On mobile devices, the task form and filter bar could be better optimized. Some spacing issues on small screens.",
+    "labels": ["bug", "ui", "mobile"],
+    "state": "open",
+    "created_at": "2024-01-19T16:45:00Z",
+    "author": "alice-dev"
+  },
+  {
+    "number": 47,
+    "title": "Implement task search functionality",
+    "body": "Users want to search through their tasks. Need to add a search input and filter logic.",
+    "labels": ["feature"],
+    "state": "open",
+    "created_at": "2024-01-20T10:20:00Z",
+    "author": "bob-contributor"
+  },
+  {
+    "number": 48,
+    "title": "Standardize date formatting across components",
+    "body": "TaskItem uses date-fns format(), but we also have dateHelpers.ts with formatTaskDate(). Should pick one approach.",
+    "labels": ["refactor", "technical-debt"],
+    "state": "open",
+    "created_at": "2024-01-21T13:30:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 49,
+    "title": "Add task categories or tags",
+    "body": "Allow users to organize tasks with categories or tags. This would help with better organization.",
+    "labels": ["feature", "enhancement"],
+    "state": "open",
+    "created_at": "2024-01-22T09:00:00Z",
+    "author": "diana-qa"
+  },
+  {
+    "number": 50,
+    "title": "Consolidate task state management",
+    "body": "App.tsx has its own task state logic, and useTasks hook duplicates this. We should decide on a single approach - either use the hook everywhere or remove it.",
+    "labels": ["refactor", "architecture"],
+    "state": "open",
+    "created_at": "2024-01-23T15:20:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 51,
+    "title": "Fix localStorage error handling",
+    "body": "If localStorage is full or disabled, the app crashes. Need better error handling and fallback.",
+    "labels": ["bug"],
+    "state": "open",
+    "created_at": "2024-01-24T11:10:00Z",
+    "author": "alice-dev"
+  },
+  {
+    "number": 52,
+    "title": "Add keyboard shortcuts",
+    "body": "Power users want keyboard shortcuts for common actions like adding tasks, toggling completion.",
+    "labels": ["feature", "enhancement"],
+    "state": "open",
+    "created_at": "2024-01-25T14:00:00Z",
+    "author": "bob-contributor"
+  },
+  {
+    "number": 53,
+    "title": "TaskStats component is unused",
+    "body": "TaskStats.tsx exists but is never imported or used. Should either integrate it or remove it.",
+    "labels": ["cleanup", "technical-debt"],
+    "state": "open",
+    "created_at": "2024-01-26T10:45:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 54,
+    "title": "Add dark mode support",
+    "body": "Many users have requested dark mode. This would require theme system and CSS variable refactoring.",
+    "labels": ["feature", "ui"],
+    "state": "open",
+    "created_at": "2024-01-27T09:30:00Z",
+    "author": "diana-qa"
+  },
+  {
+    "number": 55,
+    "title": "Improve accessibility",
+    "body": "Add ARIA labels, improve keyboard navigation, ensure proper focus management. Some buttons lack proper labels.",
+    "labels": ["accessibility", "enhancement"],
+    "state": "open",
+    "created_at": "2024-01-28T13:15:00Z",
+    "author": "alice-dev"
+  },
+  {
+    "number": 56,
+    "title": "Add task editing capability",
+    "body": "Currently users can only add and delete tasks, but not edit existing ones. This is a frequently requested feature.",
+    "labels": ["feature"],
+    "state": "open",
+    "created_at": "2024-01-29T11:20:00Z",
+    "author": "bob-contributor"
+  },
+  {
+    "number": 57,
+    "title": "Create contribution guidelines",
+    "body": "We're getting more contributors but there's no clear guide on how to contribute, code style, or PR process.",
+    "labels": ["documentation", "community"],
+    "state": "open",
+    "created_at": "2024-01-30T10:00:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 58,
+    "title": "Set up CI/CD pipeline",
+    "body": "We should automate testing and deployment. Currently everything is manual.",
+    "labels": ["infrastructure", "devops"],
+    "state": "open",
+    "created_at": "2024-01-31T14:30:00Z",
+    "author": "diana-qa"
+  },
+  {
+    "number": 59,
+    "title": "Add task drag-and-drop reordering",
+    "body": "Users want to reorder tasks by dragging. Would need a drag-and-drop library like react-beautiful-dnd.",
+    "labels": ["feature", "enhancement"],
+    "state": "open",
+    "created_at": "2024-02-01T09:15:00Z",
+    "author": "alice-dev"
+  },
+  {
+    "number": 60,
+    "title": "Define release versioning strategy",
+    "body": "We're at v0.3.2 but there's no clear versioning scheme or release notes process. Should establish semantic versioning.",
+    "labels": ["documentation", "process"],
+    "state": "open",
+    "created_at": "2024-02-02T11:45:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 61,
+    "title": "Add task export/import functionality",
+    "body": "Users want to backup their tasks or migrate between devices. JSON export/import would be useful.",
+    "labels": ["feature"],
+    "state": "open",
+    "created_at": "2024-02-03T13:20:00Z",
+    "author": "bob-contributor"
+  },
+  {
+    "number": 62,
+    "title": "Refactor CSS to use CSS modules or styled-components",
+    "body": "Current global CSS approach is getting messy. Should consider CSS modules, styled-components, or Tailwind for better organization.",
+    "labels": ["refactor", "architecture"],
+    "state": "open",
+    "created_at": "2024-02-04T10:30:00Z",
+    "author": "charlie-maintainer"
+  },
+  {
+    "number": 63,
+    "title": "Add task templates",
+    "body": "Allow users to create task templates for recurring tasks. Would speed up task creation for common workflows.",
+    "labels": ["feature", "enhancement"],
+    "state": "open",
+    "created_at": "2024-02-05T15:00:00Z",
+    "author": "diana-qa"
+  },
+  {
+    "number": 64,
+    "title": "Implement undo/redo functionality",
+    "body": "Users sometimes accidentally delete tasks. Undo/redo would prevent data loss.",
+    "labels": ["feature"],
+    "state": "open",
+    "created_at": "2024-02-06T09:45:00Z",
+    "author": "alice-dev"
+  },
+  {
+    "number": 65,
+    "title": "Add task comments or notes",
+    "body": "For collaborative use, being able to add comments or notes to tasks would be valuable.",
+    "labels": ["feature", "enhancement"],
+    "state": "open",
+    "created_at": "2024-02-07T11:30:00Z",
+    "author": "bob-contributor"
+  }
+]
