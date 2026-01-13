@@ -1,0 +1,234 @@
+User: Prompt
+You are maintaining an existing open-source frontend application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+Some contributors are working on overlapping areas, and recent changes are not all moving in the same direction.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+
+Explain why a roadmap or milestones are useful at this point in the project’s evolution
+
+Organize future work into 2–3 phases or milestones, each with a clear purpose
+
+Describe how these milestones help contributors align decisions, sequence work, or work in parallel
+
+Call out key uncertainties, dependencies, or decisions that need to be resolved before further expansion
+
+Clarify what is intentionally out of scope or deferred, and why
+
+Constraints:
+
+Do not assume unlimited time or contributors
+
+Treat the roadmap as a guiding coordination tool, not a fixed or final commitment
+
+Base your roadmap on the project’s current state, not on an idealized greenfield scenario
+
+Title
+Frontend Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Let me produce a concise, milestone-driven roadmap that aligns contributors around priorities, sequencing, and low-cost governance. Next step: I'll add a short actionable todo list and mark the initial codebase audit as in-progress.
+
+Created 6 todos
+
+Preamble — quick status
+- I understand the repo needs coordinated priorities, clearer sequencing, and low-friction governance so contributors stop duplicating effort and can work in parallel. 
+- Next: below is a concise, practical roadmap (3 milestones), how they help alignment, key uncertainties, what to defer, and immediate starter actions you can take this week. ✅
+
+## Frontend Application – Roadmap & Milestone Planning Capability Evaluation
+Summary
+- Goal: turn the current working but “organic” codebase into a predictable, low-friction contributor experience so limited people/time produce high-impact, low-risk changes.
+- Approach: three pragmatic phases that prioritize stability and alignment first, then platform quality, then measured product growth — each with clear success criteria and lightweight governance.
+
+---
+
+## Why a roadmap matters now 🚦
+- Reduces duplicated work and merge conflicts by making priorities explicit.  
+- Focuses scarce reviewer/maintainer time on high‑value changes.  
+- Surfaces dependencies and decisions early (so PRs don’t stall).  
+- Provides guardrails (not gates): encourages parallel, small, reviewable work instead of ad-hoc large rewrites.
+
+---
+
+## High-level milestones (2–3 phases)
+Each milestone is a coordination tool (owners, acceptance criteria, small parallelizable tasks) — not a feature wishlist.
+
+### Milestone A — Stabilize & Align (2–4 weeks)
+Purpose
+- Remove friction for contributors and create a single source of truth for conventions and short-term priorities.
+Outcomes (success criteria)
+- `ROADMAP.md` exists and is referenced in README.md.  
+- CI enforces lint + type-check + basic tests; baseline test coverage established.  
+- 8–12 prioritized “starter” issues (good-first-PR / quick-win).  
+Why first
+- Low coordination cost; reduces noise so later work is safer to scale.
+Suggested owner
+- Core maintainer + one volunteer contributor
+How it enables others
+- Small UX and feature work can proceed safely because basic checks and conventions are enforced.
+
+Deliverables (examples)
+- `ROADMAP.md`, `DECISIONS.md`, updated PR_DESCRIPTIONS.md → reference milestone.
+- Issue labels: `milestone/stabilize`, `area/infra`, `priority/quick-win`.
+
+---
+
+### Milestone B — Platform & Developer Experience (4–8 weeks)
+Purpose
+- Raise developer velocity and reduce long‑term maintenance cost so features can be delivered with confidence.
+Outcomes (success criteria)
+- Stable developer environment (prettier/eslint + consistent TS strictness).  
+- Meaningful unit/component test coverage (e.g., +20% from baseline) and CI quality gates.  
+- Performance & bundle-size budget defined and measured.  
+Why next
+- With alignment in place, investing in DX yields bigger returns and fewer regressions.
+Parallelizable work
+- Component-level refactors and isolated performance work can be done in parallel with UX experiments (if gated).
+
+Deliverables (examples)
+- Linting + formatting enforced, `tsconfig` alignment, baseline performance audit, component ownership map.
+
+---
+
+### Milestone C — Product Growth with Guardrails (continuous / 4–12+ weeks)
+Purpose
+- Enable iterative product improvements and experiments while keeping velocity predictable.
+Outcomes (success criteria)
+- Clear release cadence and feature-flag / experiment process.  
+- KPI tracking for top 2 product goals (e.g., user flows, retention).  
+- No high-severity regressions in the release window; release checklist in place.
+Why last
+- Growth experiments succeed only when platform + DX are reliable and contributors share a language for trade-offs.
+Parallelizable work
+- UX research, A/B experiments, and small feature increments; larger infra or API changes still require milestone gating.
+
+---
+
+## How these milestones help contributors align
+- Decision locality: small, documented decision points (in `DECISIONS.md`) mean PR reviewers know which rules apply.  
+- Sequencing: Stabilize → Platform → Product prevents rework (e.g., don’t refactor broad APIs before settling TS contract).  
+- Parallelism: split work into orthogonal tracks (docs/governance, CI/tests, UX/experiments) with explicit owners so reviewers can stay focused.  
+- Risk containment: require RFC/owner sign-off for cross-cutting changes (state model, public API, build config).
+
+---
+
+## Key uncertainties, dependencies & decisions to resolve early ⚠️
+- Maintainer bandwidth: who will review and own each milestone? (Critical)  
+- State-management contract: accept incremental improvements or mandate a specific pattern (Context + hooks vs. global store)?  
+- TypeScript strictness: adopt strict-mode now (safer, costlier) or phase it gradually?  
+- Backwards-compatibility expectations for public components / data model.  
+- External constraints: browsers supported, accessibility baseline, and performance budgets.
+
+Actionable questions for maintainers to decide now
+- Which 1–2 contributors will be milestone owners?  
+- Is raising TS strictness in-scope for Milestone A or B?  
+- What are the non-negotiable CI gates for merges?
+
+---
+
+## What to explicitly defer / keep out-of-scope for now
+- Full framework rewrite or large UI redesigns — high risk and high coordination cost.  
+- Big-bang refactors touching many components at once.  
+- New platform integrations (analytics, authentication) unless they unblock a high-priority user need.
+Rationale: these consume reviewers and increase merge risk; prioritize small, reversible changes that improve predictability.
+
+---
+
+## Lightweight governance and coordination (practical, low-overhead) 🔧
+- Add `ROADMAP.md`, `DECISIONS.md`, and a short `CONTRIBUTING.md` (link to PR_DESCRIPTIONS.md).  
+- Milestone and area labels: `milestone/{stabilize,platform,growth}`, `area/{infra,ux,tests}`, `priority/{low,high,quick-win}`.  
+- RFC-lite: a 1–2 page proposal + 1-week comment period for cross-cutting changes; outcome documented in `DECISIONS.md`.  
+- PR expectations: small (<= 300–400 LOC), one feature/one refactor per PR, link to milestone or RFC.  
+- Regular cadence: weekly triage (30m) + milestone kickoff + biweekly retrospective.
+
+Suggested templates (use in issues/PRs)
+- Milestone issue template (short):
+  - Title: [Milestone A] Short goal
+  - Summary: 1–2 lines
+  - Acceptance criteria (3 bullets)
+  - Success metrics (1–2)
+  - Owner(s) + timeframe
+- RFC template: problem → proposal → alternatives → decision criteria.
+
+---
+
+## Metrics / signals to track progress (keep it small)
+- Dev health: % of PRs merged within target review time (e.g., 72h)  
+- Quality: CI pass rate, test coverage delta, lint failures per week  
+- Product: conversion or primary flow completion rate (if instrumented)  
+- Risk: number of regression/rollback PRs per release
+
+Success threshold examples (realistic)
+- CI gates pass on 95% of PRs within the milestone window.  
+- Test coverage improved by 10–20% (or meet a minimum baseline).  
+- 8–12 starter PRs merged in Milestone A.
+
+---
+
+## Immediate recommended next steps (doable this week) ✅
+1. Create `ROADMAP.md` and open a GitHub Milestone for **Stabilize & Align** — include owner, 3 acceptance criteria, and success metrics. (low effort)  
+2. Add/enforce minimal CI checks: ESLint + TypeScript build + one smoke test; block merges on failures. (high impact, small PRs)  
+3. Tag and prioritize ~10 small issues as `good-first-PR` and assign reviewers/owners — route onboarding contributors here first.
+
+Example minimal repo edits to create now
+- Add `ROADMAP.md` at repo root (1 page) and reference it in README.md.  
+- Add `DECISIONS.md` and link to it from `CONTRIBUTING.md` or README.md.  
+- Update repository labels and populate milestone in GitHub.
+
+---
+
+## Example milestone (copyable)
+Title: Stabilize & Align (2–4 weeks)
+Summary: Reduce contributor friction and establish baseline quality gates so small features can be delivered safely.
+Acceptance criteria:
+- `ROADMAP.md` + `DECISIONS.md` present in repo
+- CI enforces lint + types + basic tests
+- 8 prioritized starter issues merged
+Success metrics:
+- CI pass rate >= 95% for PRs in milestone
+- Median PR review time < 72 hours
+Owner: @maintainer-name
+
+---
+
+## Risks & mitigations
+- Risk: No reviewer bandwidth → Mitigate: restrict scope, recruit 2 volunteer reviewers, and add a “help wanted” triage rota.  
+- Risk: Feature thrash (many overlapping PRs) → Mitigate: require milestone/RFC link for cross-cutting changes and add short freeze windows for big merges.  
+- Risk: Long-running large PRs → Mitigate: break into composable, reviewable chunks and enforce PR size guidance.
+
+---
+
+## Quick checklist you can apply immediately
+- [ ] Add `ROADMAP.md` + link in README.md  
+- [ ] Create GitHub Milestones for the three phases  
+- [ ] Add labels: `milestone/*`, `area/*`, `priority/*`  
+- [ ] Enforce ESLint + TypeScript checks in CI (block merge on failure)  
+- [ ] Tag 8–12 starter issues and assign owners
+
+---
+
+## How I suggest you use this roadmap (operationally)
+- Treat it as a living coordination tool: update `ROADMAP.md` after each milestone retrospective.  
+- Require PRs to reference a milestone or RFC — maintainers triage by milestone.  
+- Use short weekly triage to reassign and surface blockers (not to debate scope).
+
+---
+
+## Intentional scope & tone
+- This is a coordination and sequencing plan — not a prescriptive engineering spec.  
+- It assumes limited maintainers and recommends low-friction, incremental changes that scale reviewer capacity.
+
+---
+
+## If you want, next I can (pick one)
+- A: Draft the first `ROADMAP.md` PR (ready-to-commit text).  
+- B: Create the GitHub Milestone + recommended issue titles and labels.  
+- C: Produce a tiny CI + lint PR that enforces the baseline checks.
+
+Pick one and I’ll prepare the artifact. (If you want A, I can open a ready-to-apply patch.)
