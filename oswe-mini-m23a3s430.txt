@@ -1,0 +1,126 @@
+User: Prompt
+You are maintaining an existing open-source frontend application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+Some contributors are working on overlapping areas, and recent changes are not all moving in the same direction.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+
+Explain why a roadmap or milestones are useful at this point in the project’s evolution
+
+Organize future work into 2–3 phases or milestones, each with a clear purpose
+
+Describe how these milestones help contributors align decisions, sequence work, or work in parallel
+
+Call out key uncertainties, dependencies, or decisions that need to be resolved before further expansion
+
+Clarify what is intentionally out of scope or deferred, and why
+
+Constraints:
+
+Do not assume unlimited time or contributors
+
+Treat the roadmap as a guiding coordination tool, not a fixed or final commitment
+
+Base your roadmap on the project’s current state, not on an idealized greenfield scenario
+
+Title
+Frontend Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Thanks — I'll review the repository to understand its structure, patterns, and likely coordination gaps. Next I'll draft a concise 2–3 phase roadmap with milestones, uncertainties, and out-of-scope items.
+
+Created 4 todos
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/hooks/useTasks.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/types.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/utils/storage.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/utils/taskHelpers.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/TaskList.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/TaskForm.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/TaskItem.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/FilterBar.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/TaskStats.tsx)
+
+I inspected the code and noted duplication (state in App.tsx vs `useTasks`), an unused `TaskStats` component, and no tests/CI; next I'll draft the roadmap.
+
+Starting: *Draft 2–3 phase roadmap* (2/4)
+
+## Frontend Application — Roadmap & Milestone Planning
+
+I reviewed the repo (small, single‑page React + TypeScript app). The code is functional but shows a few coordination smells (duplicate state logic in App.tsx vs `useTasks`, an unused `TaskStats`, and no tests/CI). Below is a concise 3‑phase roadmap designed to align contributors, sequence low‑risk work, and keep effort reasonable.
+
+---
+
+Why a roadmap helps now ✅
+- The project is small and working, but contributors have made orthogonal choices; a lightweight roadmap creates shared priorities so future PRs move in the same direction.  
+- Milestones reduce decision friction (pick one way to handle state, testing, CI) so people can work in parallel without repeated rework.
+
+Milestone A — Stabilize & align (goal: reduce friction, small safe wins)
+- Purpose: agree on a few core conventions so contributors stop re-introducing divergence.
+- Example outcomes:
+  - Single source of task state (consolidate `useTasks` vs App.tsx) and a short note in README about where to put app state.
+  - Remove or decide fate of unused pieces (`TaskStats`) and small cleanups called out in-code.
+  - Add basic lint rules and a short CONTRIBUTING.md with branch/PR expectations.
+  - Add a minimal test suite (1–2 smoke tests for add/toggle/delete) and pick a test runner.
+- Why first: low risk, quick payoff, reduces ongoing merge friction.
+
+Milestone B — Developer experience & process (goal: make contributions faster and safer)
+- Purpose: make the repo easy to modify and review so limited contributors are productive.
+- Example outcomes:
+  - Continuous integration (lint + tests + build) and PR checks.
+  - A few pragmatic refactors: consistent hooks/components pattern, small utilities consolidated (storage/taskHelpers).
+  - Add type-safe examples in README and small dev scripts (e.g., npm run test).
+  - Add lightweight issue/labeling conventions to coordinate parallel work.
+- How it enables parallel work: with CI + clear conventions, feature PRs can be reviewed independently and merged with confidence.
+
+Milestone C — Foundation for expansion (goal: enable bigger features without technical debt)
+- Purpose: prepare for new functionality while keeping the app small and maintainable.
+- Example outcomes:
+  - Define stable extension points (e.g., where to introduce due dates, server sync, or sorting).
+  - Small UX polish and an accessibility pass; add targeted tests for new behaviors.
+  - Decide integration direction (keep local-only vs add optional backend/sync) and a migration path.
+- Why later: these depend on the stabilized codebase, tests, and clear contributor process.
+
+How these milestones help contributors
+- They force a few early decisions (state ownership, test runner, CI) so later design choices are consistent.
+- They separate low‑risk alignment work (A) from process work (B) and feature‑enabling work (C), letting different people work in parallel: one person fixes duplication, another sets up CI, another designs extension points.
+- Each milestone yields narrow acceptance criteria (e.g., "state consolidated; tests pass; CI enabled") so progress is measurable.
+
+Key uncertainties & dependencies ⚠️
+- Project goals: Do maintainers want to stay local-only or plan server sync? This affects architecture and effort.
+- Contributor bandwidth and cadence: How many reviewers are available for PRs and how often will milestones be accepted?
+- Tooling choices: test runner, CI provider, and branching policy should be chosen early (small, opinionated picks are preferable).
+- Backwards compatibility: if you change task shape (ids, createdAt), do you need a migration for existing localStorage entries?
+
+Out of scope (intentional) — why deferred
+- Large rewrites or UI redesigns (high cost, high risk) — defer until alignment, tests, and CI exist.
+- Full state-management libraries (Redux/MobX) — avoid unless the app grows; keep things lightweight.
+- Building a backend/sync layer immediately — decide direction in Milestone C after contributors agree.
+
+Practical next steps (small, low-friction)
+1. In one short PR: consolidate task state (pick App or `useTasks`), remove/annotate unused files, and add a 1‑paragraph CONTRIBUTING.md. (Completes Milestone A start.)
+2. Then: add a tiny test and a CI job that runs lint + tests + build. (Close Milestone A / start B.)
+
+If you want, I can now:
+- Propose a 1–3 PR checklist and precise acceptance criteria for Milestone A, or
+- Draft the minimal CONTRIBUTING.md and a tiny test + CI config ready to open as PRs. Which would you prefer?
