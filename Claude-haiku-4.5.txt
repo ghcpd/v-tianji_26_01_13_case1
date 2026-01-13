@@ -1,0 +1,111 @@
+User: Prompt
+You are maintaining an existing open-source frontend application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+Some contributors are working on overlapping areas, and recent changes are not all moving in the same direction.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+
+Explain why a roadmap or milestones are useful at this point in the project’s evolution
+
+Organize future work into 2–3 phases or milestones, each with a clear purpose
+
+Describe how these milestones help contributors align decisions, sequence work, or work in parallel
+
+Call out key uncertainties, dependencies, or decisions that need to be resolved before further expansion
+
+Clarify what is intentionally out of scope or deferred, and why
+
+Constraints:
+
+Do not assume unlimited time or contributors
+
+Treat the roadmap as a guiding coordination tool, not a fixed or final commitment
+
+Base your roadmap on the project’s current state, not on an idealized greenfield scenario
+
+Title
+Frontend Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: I'll analyze the project's current state to develop a thoughtful roadmap. Let me start by reviewing the key documentation and code structure. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/COMMIT_HISTORY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/PR_DESCRIPTIONS.md)
+
+Now let me look at the code to understand the architectural state: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/types.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/issues.json#1-1), lines 1 to 100
+
+Let me also check the hook and other key files: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/hooks/useTasks.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/TaskCard.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/components/TaskItem.tsx)
+
+Perfect. Now I have a clear picture of the project state. Let me create a comprehensive roadmap document. 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/ROADMAP.md)
+
+## Summary
+
+I've completed a comprehensive roadmap and milestone plan for the TaskFlow project. Here's what I delivered:
+
+### **Why a Roadmap Matters**
+
+The project shows clear signs of organic, uncoordinated growth:
+- **Duplicate components** (TaskItem + TaskCard doing similar things)
+- **Duplicate logic** (useTasks hook vs App.tsx state management)
+- **Unused code** (TaskStats component merged but never integrated)
+- **Inconsistent patterns** (date formatting split between utilities, filtering logic duplicated)
+
+This creates confusion for contributors and prevents efficient parallel work.
+
+### **Three-Phase Structure**
+
+**Phase 1: Foundation & Alignment (Weeks 1–4)**
+- Consolidate task state to single `useTasks` hook
+- Remove duplicate display components (keep TaskItem, delete TaskCard)
+- Standardize date formatting (use date-fns consistently)
+- Fix localStorage error handling
+- *Sequential work; blocks Phase 2 until complete*
+
+**Phase 2: Quality & Completeness (Weeks 5–8)**
+- Establish testing infrastructure (60%+ coverage)
+- Complete mobile responsiveness fixes
+- Decide on TaskStats integration
+- Polish UI consistency
+- *Can work in parallel; unblocks Phase 3*
+
+**Phase 3: Feature Expansion (Weeks 9+)**
+- Prioritized feature tiers (search → due dates → tags/shortcuts)
+- Decision framework for new requests
+- Prevents duplicate work through coordination
+- *Can work in parallel on independent features*
+
+### **Key Coordination Benefits**
+
+1. **Prevents overlapping work** – Explicit phases show what's allowed when
+2. **Eliminates decision fatigue** – "Use the hook" replaces "which pattern?"
+3. **Enables parallel contributions** – Phase 2 and 3 unblock independent teams
+4. **Documents trade-offs** – Out-of-scope items (cloud sync, auth) are justified, not missed
+
+The roadmap includes detailed success criteria, decision frameworks, and governance guidance to help the team maintain alignment as contributors scale.
+
+Made changes.
