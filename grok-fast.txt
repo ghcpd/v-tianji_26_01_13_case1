@@ -1,0 +1,145 @@
+User: Prompt
+You are maintaining an existing open-source frontend application that is functional, but has evolved organically as contributors add features over time.
+
+The project works, but patterns, priorities, and assumptions have not been fully aligned across contributors.
+Some contributors are working on overlapping areas, and recent changes are not all moving in the same direction.
+
+Please review the current state of the project and propose a high-level roadmap and milestone structure to guide future development.
+
+Focus on planning and coordination, not on listing specific features.
+
+In your response, please:
+
+Explain why a roadmap or milestones are useful at this point in the project’s evolution
+
+Organize future work into 2–3 phases or milestones, each with a clear purpose
+
+Describe how these milestones help contributors align decisions, sequence work, or work in parallel
+
+Call out key uncertainties, dependencies, or decisions that need to be resolved before further expansion
+
+Clarify what is intentionally out of scope or deferred, and why
+
+Constraints:
+
+Do not assume unlimited time or contributors
+
+Treat the roadmap as a guiding coordination tool, not a fixed or final commitment
+
+Base your roadmap on the project’s current state, not on an idealized greenfield scenario
+
+Title
+Frontend Application – Roadmap & Milestone Planning Capability Evaluation
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/issues.json#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/PR_DESCRIPTIONS.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/COMMIT_HISTORY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/App.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/App.tsx#51-51), lines 51 to 70
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/types.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/src/hooks/useTasks.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_13_case1/package.json)
+
+Based on my review of the TaskFlow project—a React-based task management application with basic CRUD functionality, local storage persistence, and filtering capabilities—I've analyzed the current state through the codebase, issue tracker, PR history, and commit patterns. The application is functional but shows signs of organic growth with inconsistent patterns, technical debt, and uncoordinated contributions. Below, I'll explain the value of a roadmap at this stage and propose a structured approach to guide future development.
+
+### Why a Roadmap or Milestones Are Useful Now
+
+At this point in the project's evolution, a roadmap serves as a critical coordination tool rather than a rigid plan. The project has accumulated technical debt (duplicate components, unused code, inconsistent state management), process inconsistencies (mixed PR scopes, overlapping work), and competing priorities (UI fixes vs. new features). Without clear milestones, contributors risk continuing to work in silos, exacerbating duplication and misalignment. A roadmap provides:
+
+- **Shared Direction**: Clear phases help align contributors on what to prioritize, reducing the likelihood of parallel implementations (e.g., the TaskItem vs. TaskCard duplication).
+- **Sequencing Guidance**: It establishes dependencies, ensuring foundational work (like testing infrastructure) precedes feature expansion.
+- **Resource Awareness**: With limited contributors and time, it focuses efforts on high-impact areas rather than scattered improvements.
+- **Decision Frameworks**: It highlights key uncertainties that must be resolved before proceeding, preventing premature commitments to features that might conflict with core architecture decisions.
+
+This isn't about creating an exhaustive feature list but about creating guardrails for sustainable growth, treating the roadmap as a living document that can adapt as the project evolves.
+
+### Proposed Milestone Structure
+
+I've organized future work into 3 milestones, each spanning 4-6 weeks (assuming 1-2 active contributors with part-time availability). These build sequentially, starting with consolidation to create a stable foundation before expansion. Each milestone includes clear success criteria and focuses on coordination benefits.
+
+#### Milestone 1: Consolidation & Pattern Alignment (Foundation Phase)
+**Purpose**: Eliminate technical debt and establish consistent patterns to prevent further fragmentation. This milestone addresses the root cause of current issues—uncoordinated contributions—by creating shared standards that all contributors must follow.
+
+**Key Activities**:
+- Consolidate duplicate components (merge TaskItem and TaskCard into a single, flexible component).
+- Unify state management (choose between App.tsx logic or useTasks hook; remove the unused approach).
+- Standardize date formatting (pick one approach—either date-fns directly or dateHelpers.ts—and update all usages).
+- Clean up unused code (remove or integrate TaskStats component).
+- Establish coding standards (consistent commit messages, PR templates, and component naming).
+
+**Coordination Benefits**:
+- Forces contributors to align on core patterns, reducing future overlaps (e.g., no more parallel component implementations).
+- Creates a "single source of truth" for architecture decisions, making it easier for new contributors to onboard.
+- Enables parallel work within the milestone (one contributor on components, another on state management) while ensuring compatibility.
+
+**Success Criteria**:
+- All duplicate/unused code removed; app functionality unchanged.
+- Consistent patterns documented in a new CONTRIBUTING.md file.
+- Zero open issues related to technical debt or duplication.
+
+#### Milestone 2: Infrastructure & Reliability Strengthening (Stability Phase)
+**Purpose**: Build resilience and developer confidence by adding testing, error handling, and UX improvements. This creates a stable platform for feature expansion, addressing current reliability gaps (e.g., localStorage crashes, lack of tests).
+
+**Key Activities**:
+- Set up testing infrastructure (Jest/Vitest with basic unit tests for core logic).
+- Improve error handling (robust localStorage fallbacks, user-friendly error messages).
+- Enhance mobile responsiveness and UI consistency (fix spacing, standardize button styles).
+- Add basic accessibility improvements (keyboard navigation, screen reader support).
+
+**Coordination Benefits**:
+- Establishes shared testing practices, ensuring all new work includes tests and preventing regressions.
+- Sequences work logically (infrastructure first, then UX), allowing contributors to specialize (e.g., one on testing, another on mobile).
+- Provides clear dependencies for future milestones (e.g., reliable storage before adding complex features like search).
+
+**Success Criteria**:
+- 70%+ test coverage on core functionality.
+- No crashes on localStorage errors; graceful degradation.
+- Mobile issues resolved; consistent UI across devices.
+
+#### Milestone 3: Coordinated Feature Expansion (Growth Phase)
+**Purpose**: Add high-value features in a planned way, focusing on user-requested enhancements that build on the stable foundation. This milestone shifts from cleanup to growth, but with strict coordination to avoid the current scattershot approach.
+
+**Key Activities**:
+- Implement 2-3 prioritized features from the issue tracker (e.g., due dates, search, categories/tags—chosen based on user feedback and implementation complexity).
+- Add keyboard shortcuts and other power-user enhancements.
+- Integrate unused components (e.g., TaskStats into a dashboard view) if they align with expansion goals.
+
+**Coordination Benefits**:
+- Requires upfront feature prioritization (e.g., via issue voting or maintainer decision), preventing all contributors from pursuing different features.
+- Enables parallel development with clear interfaces (e.g., one contributor on search logic, another on UI integration).
+- Builds on prior milestones' patterns, ensuring new features follow established conventions.
+
+**Success Criteria**:
+- 3 new features shipped with tests and consistent UX.
+- No new technical debt introduced; all work follows Milestone 1 patterns.
+
+### Key Uncertainties, Dependencies, and Decisions
+
+Before proceeding, several decisions need resolution to avoid blocking progress:
+- **Storage Strategy**: Is localStorage sufficient long-term, or should we plan for backend integration? This affects features like user accounts or data sync.
+- **Feature Prioritization**: Which user-requested features (due dates, search, categories) are most valuable? Without consensus, contributors may continue working on competing priorities.
+- **Testing Framework Choice**: Jest vs. Vitest—needs alignment to avoid setup conflicts.
+- **Contributor Capacity**: How many active contributors are available? The roadmap assumes 1-2; more could accelerate, fewer might require combining milestones.
+- **Scope of "Collaborative"**: The app is described as collaborative, but lacks multi-user features. Is this a future direction, or just marketing copy?
+
+These should be discussed in a project meeting or issue thread before starting Milestone 1.
+
+### What's Intentionally Out of Scope or Deferred
+
+- **Major Architectural Changes**: No backend migration, state management library adoption (e.g., Redux), or framework switches—these would require separate evaluation and could disrupt the current working app.
+- **Advanced Features**: Complex additions like real-time collaboration, notifications, or integrations (e.g., calendar sync) are deferred until the foundation is solid and user needs are clearer.
+- **Performance Optimization**: Not addressed unless it becomes a bottleneck; focus remains on functionality and reliability.
+- **Marketing/Release Planning**: The roadmap focuses on development coordination, not deployment or user acquisition.
+
+This roadmap treats the project as it exists today—a working but messy application—rather than an idealized rewrite. It emphasizes coordination and sequencing to transform organic growth into sustainable development, with flexibility to adapt based on contributor feedback and changing priorities. If implemented, it should reduce conflicts and create momentum for the project's continued evolution.
